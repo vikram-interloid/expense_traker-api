@@ -1,13 +1,9 @@
 
-from app.repositories.report_repository import ReportRepository
 from decimal import Decimal
+
 from app.models.user import User
-from app.schemas.report import MonthlyReportResponse,YearlyReportResponse
-
-
-
-
-
+from app.repositories.report_repository import ReportRepository
+from app.schemas.report import MonthlyReportResponse, YearlyReportResponse
 
 
 class ReportService:

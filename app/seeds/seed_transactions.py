@@ -1,13 +1,12 @@
+import random
 from datetime import date, timedelta
 from decimal import Decimal
-import random
 
 from sqlalchemy.orm import Session
 
 from app.models.category import Category, CategoryType
 from app.models.transaction import Transaction
 from app.models.user import User
-
 
 INCOME_DESCRIPTIONS = [
     "Monthly Salary",

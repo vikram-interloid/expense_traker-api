@@ -1,8 +1,8 @@
 from app.db.session import SessionLocal
-
-from app.seeds.seed_users import seed_users
 from app.seeds.seed_categories import seed_categories
 from app.seeds.seed_transactions import seed_transactions
+from app.seeds.seed_users import seed_users
+
 
 def run():
 

@@ -1,6 +1,8 @@
 from decimal import Decimal
 
 from pydantic import BaseModel
+
+
 class TotalIncomeResponse(BaseModel):
     total_income: Decimal
 class TotalExpenseResponse(BaseModel):

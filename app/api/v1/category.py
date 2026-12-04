@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from fastapi import APIRouter, Depends, status
 
 from app.core.dependencies import (
@@ -5,17 +7,16 @@ from app.core.dependencies import (
     get_current_user,
 )
 from app.models.user import User
+from app.schemas.auth import ErrorResponse, MessageResponse
 from app.schemas.category import (
     CategoryCreateRequest,
+    CategoryListResponse,
     CategoryResponse,
     CategoryUpdateRequest,
     CreateCategoryResponse,
-    CategoryListResponse,
-    UpdateCategoryResponse
+    UpdateCategoryResponse,
 )
 from app.services.category_service import CategoryService
-from app.schemas.auth import MessageResponse,ErrorResponse
-from uuid import UUID
 
 router = APIRouter(
     prefix="/categories",

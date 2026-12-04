@@ -1,7 +1,6 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-
 class Settings(BaseSettings):
     # Application
     app_name: str
@@ -11,11 +10,6 @@ class Settings(BaseSettings):
 
     # Database
     database_url: str
-
-    # Redis
-    # redis_host: str
-    # redis_port: int
-    # redis_db: int
 
     # JWT
     secret_key: str

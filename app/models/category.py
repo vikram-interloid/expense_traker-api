@@ -1,12 +1,13 @@
-from datetime import datetime
-from typing import TYPE_CHECKING
 import uuid
-from sqlalchemy.dialects.postgresql import  UUID
-
-
+from datetime import datetime
 from enum import Enum
-from sqlalchemy import DateTime, Enum as SQLEnum, ForeignKey, String, func,UniqueConstraint
-from sqlalchemy.orm import Mapped, mapped_column,relationship
+from typing import TYPE_CHECKING
+
+from sqlalchemy import DateTime, ForeignKey, String, UniqueConstraint, func
+from sqlalchemy import Enum as SQLEnum
+from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
 from app.db.base import Base
 
 if TYPE_CHECKING:

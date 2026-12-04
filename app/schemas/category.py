@@ -1,10 +1,13 @@
 
 
-from pydantic import BaseModel, ConfigDict, Field
+from datetime import datetime
 from uuid import UUID
 
+from pydantic import BaseModel, ConfigDict, Field
+
 from app.models.category import CategoryType
-from datetime import datetime
+
+
 class CategoryCreateRequest(BaseModel):
     name: str = Field(
         min_length=2, 

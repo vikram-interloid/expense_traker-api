@@ -9,7 +9,7 @@ from app.models.category import CategoryType
 
 class TransactionCreateRequest(BaseModel):
     amount: Decimal = Field(
-        gt= Decimal("0"),
+        gt= Decimal(0),
         decimal_places= 2,
         max_digits=12
     )
@@ -56,7 +56,7 @@ class CreateTransactionResponse(BaseModel):
 
 class TransactionUpdateRequest(BaseModel):
     amount: Decimal = Field(
-        gt= Decimal("0"),
+        gt= Decimal(0),
         decimal_places= 2,
         max_digits=12
     )

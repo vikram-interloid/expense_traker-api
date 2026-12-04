@@ -1,10 +1,10 @@
-from app.repositories.base import BaseRepository
-from sqlalchemy import select
 from uuid import UUID
 
+from sqlalchemy import select
 
 from app.models.refresh_token import RefreshToken
 from app.models.user import User
+from app.repositories.base import BaseRepository
 
 
 class AuthRepository(BaseRepository):

@@ -1,19 +1,16 @@
 from fastapi import Depends
-from sqlalchemy.orm import Session
 from fastapi.security import OAuth2PasswordBearer
+from sqlalchemy.orm import Session
 
 from app.db.session import get_db
 from app.repositories.auth_repository import AuthRepository
-from app.services.auth_service import AuthService
-
-from app.repositories.transaction_repository import TransactionRepository
-from app.services.transaction_service import TransactionService
-
 from app.repositories.category_repository import CategoryRepository
-from app.services.category_service import CategoryService
-
 from app.repositories.report_repository import ReportRepository
+from app.repositories.transaction_repository import TransactionRepository
+from app.services.auth_service import AuthService
+from app.services.category_service import CategoryService
 from app.services.report_service import ReportService
+from app.services.transaction_service import TransactionService
 
 oauth2_scheme = OAuth2PasswordBearer(
     tokenUrl="/api/v1/oauth/login",

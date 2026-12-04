@@ -1,14 +1,21 @@
-from fastapi import APIRouter, Depends, status,Query
 from datetime import datetime
+
+from fastapi import APIRouter, Depends, Query, status
 
 from app.core.dependencies import (
     get_current_user,
     get_report_service,
 )
 from app.models.user import User
-from app.schemas.report import TotalIncomeResponse,TotalExpenseResponse,BalanceResponse,MonthlyReportResponse,YearlyReportResponse
-from app.services.report_service import ReportService
 from app.schemas.auth import ErrorResponse
+from app.schemas.report import (
+    BalanceResponse,
+    MonthlyReportResponse,
+    TotalExpenseResponse,
+    TotalIncomeResponse,
+    YearlyReportResponse,
+)
+from app.services.report_service import ReportService
 
 CURRENT_YEAR = datetime.now().year
 

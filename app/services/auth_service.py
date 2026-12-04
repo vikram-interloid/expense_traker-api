@@ -1,33 +1,27 @@
 
-from jose import JWTError    
-from datetime import datetime, timedelta, timezone
-from fastapi import HTTPException ,status
+from datetime import UTC, datetime, timedelta
 from uuid import UUID
+
+from fastapi import HTTPException, status
+from jose import JWTError
 
 from app.core.config import settings
 from app.core.security import (
     create_access_token,
     create_refresh_token,
+    decode_token,
     hash_password,
     verify_password,
-    decode_token
 )
-from app.models import User, RefreshToken
+from app.models import RefreshToken, User
 from app.repositories.auth_repository import AuthRepository
 from app.schemas.auth import (
-    TokenResponse,
-    UserRegisterRequest,
-    UserRegisterRequest,
-    RegisterResponse,
     LoginResponse,
+    MessageResponse,
     RefreshResponse,
-    MessageResponse
-
+    RegisterResponse,
+    UserRegisterRequest,
 )
-
-
-
-
 
 
 class AuthService:
@@ -95,7 +89,7 @@ class AuthService:
         refresh = RefreshToken(
             token=refresh_token,
             user_id=user.id,
-            expires_at=datetime.now(timezone.utc)
+            expires_at=datetime.now(UTC)
             + timedelta(
                 days=settings.refresh_token_expire_days
             ),

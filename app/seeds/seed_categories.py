@@ -1,7 +1,6 @@
 from sqlalchemy.orm import Session
 
-from app.models.category import Category,CategoryType
-
+from app.models.category import Category, CategoryType
 from app.models.user import User
 
 

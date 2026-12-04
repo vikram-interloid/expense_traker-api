@@ -8,10 +8,10 @@ from app.schemas.auth import (
 )
 
 __all__ = [
-    "UserRegisterRequest",
-    "UserLoginRequest",
-    "TokenResponse",
-    "RefreshTokenRequest",
-    "UserResponse",
     "MessageResponse",
+    "RefreshTokenRequest",
+    "TokenResponse",
+    "UserLoginRequest",
+    "UserRegisterRequest",
+    "UserResponse",
 ]

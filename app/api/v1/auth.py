@@ -1,24 +1,23 @@
 from fastapi import APIRouter, Depends, status
 from fastapi.security import OAuth2PasswordRequestForm
 
+from app.core.dependencies import (
+    get_auth_service,
+    get_current_user,
+)
 from app.models.user import User
-
-from app.core.dependencies import get_auth_service,get_current_user,get_category_service
 from app.schemas.auth import (
+    ErrorResponse,
+    LogoutRequest,
+    MessageResponse,
+    RefreshResponse,
+    RefreshTokenRequest,
+    RegisterResponse,
     TokenResponse,
     UserRegisterRequest,
-    UserLoginRequest,
     UserResponse,
-    RefreshTokenRequest,
-    LogoutRequest,
-    RegisterResponse,
-    LoginResponse,
-    RefreshResponse,
-    MessageResponse,
-    ErrorResponse
 )
 from app.services.auth_service import AuthService
-
 
 router = APIRouter(
     prefix="/auth",
@@ -44,28 +43,6 @@ def register(
     service: AuthService = Depends(get_auth_service),
 ):
     return service.register(request)
-
-
-
-@router.post(
-    "/login",
-    response_model= LoginResponse,
-    status_code=status.HTTP_200_OK,
-    responses={
-        401:{
-            "model": ErrorResponse,
-            "description": "Invalid email or password"
-        },
-    }
-)
-def login(
-    request: UserLoginRequest,
-    service: AuthService = Depends(get_auth_service),
-):
-    return service.login(
-        email= request.email,
-        password= request.password,
-    )
     
 @oauth.post(
     "/login",

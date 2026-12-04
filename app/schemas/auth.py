@@ -1,6 +1,9 @@
 from datetime import datetime
 from uuid import UUID
+
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
+
+
 class UserRegisterRequest(BaseModel):
     username: str = Field(min_length=3, max_length=50)
     email: EmailStr

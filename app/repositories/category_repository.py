@@ -1,9 +1,11 @@
-from sqlalchemy import select
-from sqlalchemy.orm import Session
-from app.models.transaction import Transaction
 from uuid import UUID
 
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
 from app.models.category import Category, CategoryType
+from app.models.transaction import Transaction
+
 
 class CategoryRepository:
 
