@@ -3,7 +3,7 @@ from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
 from fastapi import HTTPException, status
-from jose import JWTError
+from jwt.exceptions import InvalidTokenError
 
 from app.core.config import settings
 from app.core.security import (
@@ -111,7 +111,7 @@ class AuthService:
 
         try:
             payload = decode_token(token)
-        except JWTError:
+        except InvalidTokenError:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Invalid or expired token",
@@ -150,7 +150,7 @@ class AuthService:
             )
         try:
             payload = decode_token(refresh_token)
-        except JWTError:
+        except InvalidTokenError:
             raise HTTPException(
                 status_code=401,
                 detail="Invalid refresh token",

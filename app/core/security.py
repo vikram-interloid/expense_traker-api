@@ -1,6 +1,7 @@
+
 from datetime import UTC, datetime, timedelta
 
-from jose import jwt
+import jwt
 from passlib.context import CryptContext
 
 from app.core.config import settings
@@ -10,9 +11,8 @@ pwd_context = CryptContext(
     deprecated="auto",
 )
 
-def hash_password(
-    password: str
-    ) -> str:
+
+def hash_password(password: str) -> str:
     return pwd_context.hash(password)
 
 
@@ -24,10 +24,9 @@ def verify_password(
         plain_password,
         hashed_password,
     )
-    
-def create_access_token(
-    data: dict,
-) -> str:
+
+
+def create_access_token(data: dict) -> str:
     to_encode = data.copy()
 
     expire = datetime.now(UTC) + timedelta(
@@ -35,9 +34,8 @@ def create_access_token(
     )
 
     to_encode.update({
-        "type":"access",
+        "type": "access",
         "exp": expire,
-
     })
 
     return jwt.encode(
@@ -45,10 +43,9 @@ def create_access_token(
         settings.secret_key,
         algorithm=settings.algorithm,
     )
-    
-def create_refresh_token(
-    data: dict,
-) -> str:
+
+
+def create_refresh_token(data: dict) -> str:
     to_encode = data.copy()
 
     expire = datetime.now(UTC) + timedelta(
@@ -56,7 +53,7 @@ def create_refresh_token(
     )
 
     to_encode.update({
-        "type":"refresh",
+        "type": "refresh",
         "exp": expire,
     })
 
@@ -65,8 +62,9 @@ def create_refresh_token(
         settings.secret_key,
         algorithm=settings.algorithm,
     )
-    
-def decode_token(token: str):
+
+
+def decode_token(token: str) -> dict:
     return jwt.decode(
         token,
         settings.secret_key,
