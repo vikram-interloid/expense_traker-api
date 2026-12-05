@@ -1,25 +1,28 @@
+import uuid
 from datetime import datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import Boolean, DateTime, ForeignKey, String, func
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 
-from typing import TYPE_CHECKING
-
-from sqlalchemy.orm import relationship
-
 if TYPE_CHECKING:
     from app.models.user import User
-
-
 class RefreshToken(Base):
     __tablename__ = "refresh_tokens"
 
-    id: Mapped[int] = mapped_column(
-        primary_key=True,
-        index=True,
-    )
+    # id: Mapped[int] = mapped_column(
+    #     primary_key=True,
+    #     index=True,
+    # )
+    
+    id: Mapped[uuid.UUID] = mapped_column(
+    UUID(as_uuid=True),
+    primary_key=True,
+    default=uuid.uuid4,
+    ) 
 
     token: Mapped[str] = mapped_column(
         String(500),
@@ -27,7 +30,8 @@ class RefreshToken(Base):
         nullable=False,
     )
 
-    user_id: Mapped[int] = mapped_column(
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
         ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False,
     )
@@ -50,3 +54,4 @@ class RefreshToken(Base):
     user: Mapped["User"] = relationship(
     back_populates="refresh_tokens",
     )
+

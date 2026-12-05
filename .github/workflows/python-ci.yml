@@ -1,0 +1,25 @@
+
+name: Python CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: read
+
+jobs:
+  python-ci:
+    uses: amaldas-interloid/team-cicd-automation/.github/workflows/python-ci.yml@develop
+    with:
+      python-version: "3.12"
+      package-manager: pip
+      working-directory: .
+      requirements-file: requirements-ci.txt
+      lint-command: python -m ruff check .
+      test-command: python -m pytest -v
+
+      
