@@ -15,6 +15,7 @@ permissions:
 jobs:
   python-ci:
     uses: amaldas-interloid/team-cicd-automation/.github/workflows/python-ci.yml@develop
+
     with:
       python-version: "3.12"
       package-manager: pip
@@ -22,10 +23,9 @@ jobs:
       requirements-file: requirements-ci.txt
       lint-command: python -m ruff check .
       test-command: python -m pytest -v
-      aws-region: us-east-1
+      aws-role-arn: ${{ vars.AWS_ROLE_ARN }}
+      aws-region: ${{ vars.AWS_REGION }}
 
-    secrets:
-      AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
 
 
       
