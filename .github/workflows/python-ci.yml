@@ -22,8 +22,10 @@ jobs:
       requirements-file: requirements-ci.txt
       lint-command: python -m ruff check .
       test-command: python -m pytest -v
-      aws-role-arn: ${{ github.ref == 'refs/heads/feature/authentication' && secrets.AWS_ROLE_ARN || '' }}
-      aws-region: ${{ secrets.AWS_REGION }}
+      aws-region: us-east-1
+
+    secrets:
+      AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
 
 
       
