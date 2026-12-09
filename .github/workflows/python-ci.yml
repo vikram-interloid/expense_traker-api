@@ -25,7 +25,9 @@ jobs:
       test-command: python -m pytest -v
       aws-role-arn: ${{ vars.AWS_ROLE_ARN }}
       aws-region: ${{ vars.AWS_REGION }}
-
+      aws-account-id: ${{ vars.AWS_ACCOUNT_ID }}
+      aws-deploy-branch: feature/authentication
+      ecr-repository: ${{ vars.ECR_REPOSITORY }}
 
 
       
