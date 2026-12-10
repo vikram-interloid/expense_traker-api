@@ -28,6 +28,10 @@ jobs:
       aws-account-id: ${{ vars.AWS_ACCOUNT_ID }}
       image-publish-branch: feature/authentication
       ecr-repository: ${{ vars.ECR_REPOSITORY }}
+      dockerhub-enabled: true
+      dockerhub-username: ${{ vars.DOCKERHUB_USERNAME }}
+      dockerhub-repository: expense-tracker
 
-
+    secrets:
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
       
