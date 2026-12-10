@@ -1,5 +1,7 @@
+import uuid
 from datetime import date, datetime
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 from sqlalchemy import (
     Date,
@@ -9,29 +11,27 @@ from sqlalchemy import (
     String,
     func,
 )
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
-
-from typing import TYPE_CHECKING
-
-from sqlalchemy.orm import relationship
 
 if TYPE_CHECKING:
     from app.models.category import Category
     from app.models.user import User
-
-
-
 class Transaction(Base):
     __tablename__ = "transactions"
 
-    id: Mapped[int] = mapped_column(
-        primary_key=True,
-        index=True,
+    # id: Mapped[int] = mapped_column(
+    #     primary_key=True,
+    #     index=True,
+    # )
+    id: Mapped[uuid.UUID] = mapped_column(
+    UUID(as_uuid=True),
+    primary_key=True,
+    default=uuid.uuid4,
     )
-
-    amount: Mapped[Decimal] = mapped_column(
+    amount: Mapped[Decimal]= mapped_column(
         Numeric(12, 2),
         nullable=False,
     )
@@ -47,12 +47,14 @@ class Transaction(Base):
         nullable=False,
     )
 
-    category_id: Mapped[int] = mapped_column(
+    category_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
         ForeignKey("categories.id", ondelete="CASCADE"),
         nullable=False,
     )
 
-    user_id: Mapped[int] = mapped_column(
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
         ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False,
     )

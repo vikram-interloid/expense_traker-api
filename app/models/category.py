@@ -1,31 +1,27 @@
+import uuid
 from datetime import datetime
 from enum import Enum
-
-from sqlalchemy import DateTime, Enum as SQLEnum, ForeignKey, String, func,UniqueConstraint
-from sqlalchemy.orm import Mapped, mapped_column
-
-from app.db.base import Base
-
 from typing import TYPE_CHECKING
 
-from sqlalchemy.orm import relationship
+from sqlalchemy import DateTime, ForeignKey, String, UniqueConstraint, func
+from sqlalchemy import Enum as SQLEnum
+from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.db.base import Base
 
 if TYPE_CHECKING:
     from app.models.transaction import Transaction
     from app.models.user import User
-
-
 class CategoryType(str, Enum):
     INCOME = "income"
     EXPENSE = "expense"
-
-
 class Category(Base):
     __tablename__ = "categories"
-
-    id: Mapped[int] = mapped_column(
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
         primary_key=True, 
-            index=True
+        default=uuid.uuid4,
     )
 
     name: Mapped[str] = mapped_column(
@@ -39,7 +35,8 @@ class Category(Base):
         nullable=False,
     )
 
-    user_id: Mapped[int] = mapped_column(
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
         ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False,
     )
